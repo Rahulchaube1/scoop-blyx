@@ -6,6 +6,22 @@ Install the Blyx compiler and its native AI command-line tools on Windows x64. E
 
 With [Scoop](https://scoop.sh/) installed, run these commands in PowerShell.
 
+## Build native Windows programs with Blyx Direct
+
+The self-hosted compiler installs as `blyxc-direct`. The package includes the `.blyx` source used to build the compiler.
+
+```powershell
+scoop bucket add blyx https://github.com/Rahulchaube1/scoop-blyx
+scoop install blyx/blyx-direct
+'fn main() { println!(6 * 7); }' | Set-Content -Encoding ascii answer.blyx
+blyxc-direct build answer.blyx -o answer.exe
+.\answer.exe
+```
+
+The program prints `42`. Use `scoop prefix blyx-direct` to locate the installed `compiler.blyx` and the runnable programs in `examples`. [Blyx Direct downloads](https://www.blyx-lang.space/download#direct)
+
+## Install the interpreter and numerical tools
+
 ```powershell
 scoop bucket add blyx https://github.com/Rahulchaube1/scoop-blyx
 scoop install blyx/blyx blyx/blyxtorch blyx/linearfit blyx/residualwatch blyx/modelgate
@@ -27,7 +43,7 @@ $sample = Join-Path (scoop prefix linearfit) 'fixtures/line.csv'
 linearfit $sample --predict 5
 ```
 
-The JSON report should show slope 2 and prediction 11. Use `scoop update` to refresh the manifests, followed by `scoop update linearfit` to install a newer version. The x64 tools use the Microsoft Visual C++ runtime. [Package catalog](https://www.blyx-lang.space/packages) · [Training and monitoring tutorial](https://doc.blyx-lang.space/guide/training-and-monitoring)
+The JSON report should show slope 2 and prediction 11. Use `scoop update` to refresh the manifests, followed by `scoop update linearfit` to install a newer version. [Package catalog](https://www.blyx-lang.space/packages) · [Training and monitoring tutorial](https://doc.blyx-lang.space/guide/training-and-monitoring)
 
 ## Update a manifest
 

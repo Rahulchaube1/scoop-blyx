@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "description": "Self-hosted Blyx compiler for native Windows x64 programs.",
+    "homepage": "https://www.blyx-lang.space/download#direct",
+    "license": "MIT|Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Rahulchaube1/blyxxxx/releases/download/direct-v0.2.0/blyxc-direct-windows-x86_64.zip",
+            "hash": "c6ea01744f8e78f7380b4306db3a7e53059072c0619594d0f87c99e3534496ac"
+        }
+    },
+    "bin": [
+        [
+            "blyxc.exe",
+            "blyxc-direct"
+        ]
+    ]
+}
