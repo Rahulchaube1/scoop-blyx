@@ -6,6 +6,9 @@ Install the Blyx compiler and its native AI command-line tools on Windows x64. E
 
 With [Scoop](https://scoop.sh/) installed, run these commands in PowerShell.
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for scoop-blyx](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/scoop-blyx.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#scoop-blyx)
+
 ## Build native Windows programs with Blyx Direct
 
 The self-hosted compiler installs as `blyxc-direct`. The package includes the `.blyx` source used to build the compiler.
