@@ -54,7 +54,7 @@ Use the public release URL and match its digest against the release’s SHA256SU
 
 ## Install the framework and library sources
 
-The collection includes 65 frameworks and 107 libraries. Each project's vendor directory contains its original Blyx source and dependencies. With the Blyx compiler, Rust and a host linker installed, try Moments from PowerShell.
+The collection includes 215 frameworks and 107 libraries. Each project's vendor directory contains its original Blyx source and dependencies. Each framework also includes an installation check. With the Blyx 0.2.3 toolchain, Rust and a host linker installed, try Moments from PowerShell.
 
 ```powershell
 scoop install blyx/blyx-packages
