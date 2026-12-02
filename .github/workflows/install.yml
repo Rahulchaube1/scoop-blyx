@@ -65,7 +65,14 @@ jobs:
           $data = Join-Path (scoop prefix modelgate) 'fixtures/regression.csv'
           $out = modelgate $data --fn-cost 5
           if ($LASTEXITCODE -ne 1 -or ($out | ConvertFrom-Json).pass) { throw 'Missing release gate failure' }
-          if ((blyxtorch --version) -ne 'BlyxTorch 0.5.0') { throw 'Incorrect BlyxTorch version' }
+          foreach ($command in @('albatross', 'chaffinch', 'kinglet', 'linearfit', 'residualwatch', 'blyxtorch')) {
+            $manifest = Get-Content (Join-Path $bucket "bucket/$command.json") -Raw | ConvertFrom-Json
+            $display = if ($command -eq 'blyxtorch') { 'BlyxTorch' } else { $command }
+            $actual = & $command --version
+            if ($LASTEXITCODE -ne 0 -or $actual -cne "$display $($manifest.version)") {
+              throw "Unexpected installed version for $command"
+            }
+          }
           if (-not ((blyxtorch layer-demo) -match 'transformer loss')) { throw 'Missing transformer demo' }
           $logo = Join-Path (scoop prefix blyxtorch) 'assets/logo.png'
           if (!(Test-Path -LiteralPath $logo -PathType Leaf)) { throw 'Missing BlyxTorch logo' }

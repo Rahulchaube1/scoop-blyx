@@ -1,12 +1,12 @@
 {
-    "version": "0.1.2",
+    "version": "0.1.3",
     "description": "Compare two classifiers and gate release on error costs and Brier score.",
     "homepage": "https://github.com/Rahulchaube1/blyx-modelgate",
     "license": "MIT OR Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Rahulchaube1/blyx-modelgate/releases/download/v0.1.2/modelgate-windows-x64.zip",
-            "hash": "831abb53a401beaf983ac9a7e069fa9e8ee58ae1d446e972d3889e5de46d2b9a"
+            "url": "https://github.com/Rahulchaube1/blyx-modelgate/releases/download/v0.1.3/modelgate-windows-x64.zip",
+            "hash": "269267b59d6ea5437d97c4b54f5f043df620f85fe21539f682dabb4b91f9bb20"
         }
     },
     "bin": "modelgate.exe"
