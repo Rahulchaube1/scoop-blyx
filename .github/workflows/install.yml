@@ -102,7 +102,7 @@ jobs:
           $catalog = Get-Content -Raw -LiteralPath (Join-Path $root 'catalog.json') | ConvertFrom-Json
           $frameworks = @($catalog.packages | Where-Object kind -eq framework)
           $libraries = @($catalog.packages | Where-Object kind -eq library)
-          if ($frameworks.Count -ne 215 -or $libraries.Count -ne 107) { throw 'Incomplete Blyx source collection' }
+          if ($frameworks.Count -ne 215 -or $libraries.Count -ne 209) { throw 'Incomplete Blyx source collection' }
           $project = Join-Path $root 'share/blyx/moments'
           $actual = @(blyxc native-run (Join-Path $project 'main.blyx'))
           $expected = @(Get-Content -LiteralPath (Join-Path $project 'expected.txt'))
@@ -112,3 +112,11 @@ jobs:
           if ($LASTEXITCODE -ne 0 -or ($checked -join ',') -ne 'accessible_images: installation checks passed') {
             throw 'Accessible Images installation check failed'
           }
+          $library = Join-Path $root 'share/blyx/absolute_error_mean'
+          $result = @(blyxc native-run (Join-Path $library 'main.blyx'))
+          $expected = @(Get-Content -LiteralPath (Join-Path $library 'expected.txt'))
+          if ($LASTEXITCODE -ne 0 -or ($result -join "`n") -ne ($expected -join "`n")) { throw 'Absolute Error Mean example failed' }
+          $batch = Join-Path $root 'share/blyx/accessible_images/vendor/accessible_images/batch_example'
+          $result = @(blyxc native-run "$batch.blyx")
+          $expected = @(Get-Content -LiteralPath "$batch.expected.txt")
+          if ($LASTEXITCODE -ne 0 -or ($result -join "`n") -ne ($expected -join "`n")) { throw 'Accessible Images batch example failed' }

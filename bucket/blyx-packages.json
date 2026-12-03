@@ -1,9 +1,9 @@
 {
-    "version": "2026.12.02",
+    "version": "2026.12.03",
     "description": "Blyx framework and library sources with runnable examples and pinned dependencies.",
     "homepage": "https://www.blyx-lang.space/packages",
     "license": "MIT OR Apache-2.0",
-    "url": "https://github.com/Rahulchaube1/blyx-packages/releases/download/v2026.12.02/blyx-packages-2026.12.02.zip",
-    "hash": "c147f5cf9c2699036be82e172836951e2af6c5e7641b826ec435d75a861a5bd6",
+    "url": "https://github.com/Rahulchaube1/blyx-packages/releases/download/v2026.12.03/blyx-packages-2026.12.03.zip",
+    "hash": "773338cdd33ce9d9be3568975593726fa6ee077e6fc134aa5844ac058181d268",
     "notes": "Run an example with the Blyx compiler: blyxc native-run \"$dir\\share\\blyx\\moments\\main.blyx\""
 }
