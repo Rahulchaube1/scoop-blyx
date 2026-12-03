@@ -48,6 +48,18 @@ linearfit $sample --predict 5
 
 The JSON report should show slope 2 and prediction 11. Use `scoop update` to refresh the manifests, followed by `scoop update linearfit` to install a newer version. [Package catalog](https://www.blyx-lang.space/packages) · [Training and monitoring tutorial](https://doc.blyx-lang.space/guide/training-and-monitoring)
 
+## Export tensor workflows with Flightdeck
+
+After adding the Blyx bucket, install Flightdeck and export an AdamW training step at two tensor shapes. This example writes UTF-8 StableHLO in PowerShell 7.
+
+```powershell
+scoop install blyx/flightdeck
+flightdeck list
+flightdeck bundle adamw-step 2x3 1x4 | Set-Content -Encoding utf8NoBOM adamw.mlir
+```
+
+The module exposes `@main_2x3` and `@main_1x4`. Use `flightdeck adamw-step 2 3` for the single-shape `@main` entry point. [Flightdeck workflows and IREE execution guide](https://github.com/Rahulchaube1/blyx-flightdeck#run-a-workflow)
+
 ## Update a manifest
 
 Use the public release URL and match its digest against the release’s SHA256SUMS. Check the executable name and archive layout. Run the Windows install workflow on a pull request and confirm the installed shim executes the supplied fixture. The compiler and tool sources are maintained in their own Blyx repositories.

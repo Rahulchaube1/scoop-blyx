@@ -92,6 +92,20 @@ jobs:
           $report = blyxtorch score $model $sample | ConvertFrom-Json
           if ($LASTEXITCODE -ne 0 -or $report.rows -ne 4 -or $report.mean_loss -ge 0.01) { throw 'Unexpected BlyxTorch loss' }
           exit 0
+      - name: Install Flightdeck and export a two-shape AdamW graph
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          scoop install blyx/flightdeck
+          if ($LASTEXITCODE -ne 0) { throw 'Could not install Flightdeck' }
+          $manifest = Get-Content -Raw bucket/flightdeck.json | ConvertFrom-Json
+          if ((flightdeck --version) -cne "flightdeck $($manifest.version)") { throw 'Unexpected Flightdeck version' }
+          $workflows = @(flightdeck list | Sort-Object -Unique)
+          if ($LASTEXITCODE -ne 0 -or $workflows.Count -ne 50) { throw 'Incomplete Flightdeck catalog' }
+          $graph = (flightdeck bundle adamw-step 2x3 1x4 2x3) -join "`n"
+          if ($LASTEXITCODE -ne 0) { throw 'Could not export the AdamW graph' }
+          $symbols = [regex]::Matches($graph, 'func\.func @(\w+)\(') | ForEach-Object { $_.Groups[1].Value }
+          if (($symbols -join ',') -cne 'main_2x3,main_1x4') { throw 'Unexpected shape functions' }
       - name: Install and run the Blyx source collection
         shell: pwsh
         run: |

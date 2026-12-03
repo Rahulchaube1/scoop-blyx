@@ -1,0 +1,13 @@
+{
+    "homepage": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "license": "MIT OR Apache-2.0",
+    "version": "0.2.1",
+    "description": "Export single- and multi-shape StableHLO graphs for 50 Blyx tensor workflows.",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Rahulchaube1/blyx-flightdeck/releases/download/v0.2.1/flightdeck-windows-x64.exe#/flightdeck.exe",
+            "hash": "855594fe77b3bf1a0cc465683218032b0eb1d2f8537fa8c7649a94d99541e824"
+        }
+    },
+    "bin": "flightdeck.exe"
+}
