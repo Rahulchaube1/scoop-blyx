@@ -1,12 +1,12 @@
 {
     "homepage": "https://github.com/Rahulchaube1/blyx-kinglet",
     "license": "MIT OR Apache-2.0",
-    "version": "0.2.1",
+    "version": "0.3.0",
     "description": "Plan HTTP ranges and tensor checkpoint slices.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Rahulchaube1/blyx-kinglet/releases/download/v0.2.1/kinglet-windows-x64.zip",
-            "hash": "13f02e98d86475e1b104c180129c5ff969528c408d3b59671cc297a309cc7239"
+            "url": "https://github.com/Rahulchaube1/blyx-kinglet/releases/download/v0.3.0/kinglet-windows-x64.zip",
+            "hash": "c83d21255ff9ef48d600245c6c1d68b457db45ff2483cb152881e75ef28e9822"
         }
     },
     "bin": "kinglet.exe"

@@ -1,12 +1,12 @@
 {
-    "version": "0.5.2",
+    "version": "0.6.0",
     "description": "Train neural networks and differentiate quantum circuits in Blyx.",
     "homepage": "https://github.com/Rahulchaube1/blyxtorch",
     "license": "MIT OR Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Rahulchaube1/blyxtorch/releases/download/v0.5.2/blyxtorch-windows-x64.zip",
-            "hash": "3e91165c18c5f808fa86991f02b117a386850c5d1f528a2e46f924458ab9d425"
+            "url": "https://github.com/Rahulchaube1/blyxtorch/releases/download/v0.6.0/blyxtorch-windows-x64.zip",
+            "hash": "cfc4967e3005aa4183e2147b88fc14180ed23e43abff65a366e0df789035b26e"
         }
     },
     "bin": [

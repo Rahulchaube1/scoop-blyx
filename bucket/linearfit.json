@@ -1,12 +1,12 @@
 {
-    "version": "0.2.2",
+    "version": "0.3.0",
     "description": "Fit linear, ridge and factored bilinear regressions in Blyx.",
     "homepage": "https://github.com/Rahulchaube1/blyx-linearfit",
     "license": "MIT OR Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Rahulchaube1/blyx-linearfit/releases/download/v0.2.2/linearfit-windows-x64.zip",
-            "hash": "c4fe1d2e464063879f693102c8a7bb5de9bea8713ffbcdd3503e3e369025d492"
+            "url": "https://github.com/Rahulchaube1/blyx-linearfit/releases/download/v0.3.0/linearfit-windows-x64.zip",
+            "hash": "fd2acc2b268faa61a7d9ec397d1e33843a4fb07118cfb706ac31a0b2140d1373"
         }
     },
     "bin": [

@@ -1,12 +1,12 @@
 {
     "homepage": "https://github.com/Rahulchaube1/blyx-chaffinch",
     "license": "MIT OR Apache-2.0",
-    "version": "0.2.2",
+    "version": "0.3.0",
     "description": "Merge count streams and sparse gradient sums.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Rahulchaube1/blyx-chaffinch/releases/download/v0.2.2/chaffinch-windows-x64.zip",
-            "hash": "2308902fa87eb5c2be8d0cf6dde2e906bff4057e8c84a94d171eb84bc32cd3bb"
+            "url": "https://github.com/Rahulchaube1/blyx-chaffinch/releases/download/v0.3.0/chaffinch-windows-x64.zip",
+            "hash": "0f2e36d3ab67a270109c4f2b88d74e2788bd3085a5c66fac483d3f404f0fd560"
         }
     },
     "bin": "chaffinch.exe"
