@@ -48,6 +48,10 @@ jobs:
           blyxc-direct build (Join-Path $installed 'examples/packed-reading.blyx') -o $packed
           if ($LASTEXITCODE -ne 0) { throw 'Could not compile the packed-reading example' }
           if ((@(& $packed) -join ',') -ne 'ready: true,channel: 10,reading: 300,ready after toggle: false') { throw 'Unexpected packed reading' }
+          $policy = Join-Path $env:RUNNER_TEMP 'status-policy.exe'
+          blyxc-direct build (Join-Path $installed 'examples/status-policy.blyx') -o $policy
+          if ($LASTEXITCODE -ne 0) { throw 'Could not compile the status policy' }
+          if ((@(& $policy) -join ',') -ne 'accept,retry,investigate,retry budget exhausted') { throw 'Unexpected status policy output' }
           scoop install blyx/blyx blyx/blyxtorch blyx/linearfit blyx/albatross blyx/kinglet blyx/chaffinch blyx/residualwatch blyx/modelgate
           if ($LASTEXITCODE -ne 0) { throw 'Could not install the Blyx manifests' }
           $compiler = Get-Content (Join-Path $bucket 'bucket/blyx.json') -Raw | ConvertFrom-Json
