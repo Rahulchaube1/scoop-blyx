@@ -1,11 +1,11 @@
 {
-    "homepage": "https://github.com/Rahulchaube1/blyx-flightdeck",
+    "homepage": "https://github.com/Blyx-lang-space/blyx-flightdeck",
     "license": "MIT OR Apache-2.0",
     "version": "0.3.0",
     "description": "Export single- and multi-shape StableHLO graphs and estimate graph I/O for 50 Blyx tensor workflows.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Rahulchaube1/blyx-flightdeck/releases/download/v0.3.0/flightdeck-windows-x64.exe#/flightdeck.exe",
+            "url": "https://github.com/Blyx-lang-space/blyx-flightdeck/releases/download/v0.3.0/flightdeck-windows-x64.exe#/flightdeck.exe",
             "hash": "ca688a461cbda4b88589553e4520fad21675e4341714539793825f830cd16f96"
         }
     },
