@@ -52,6 +52,10 @@ jobs:
           blyxc-direct build (Join-Path $installed 'examples/status-policy.blyx') -o $policy
           if ($LASTEXITCODE -ne 0) { throw 'Could not compile the status policy' }
           if ((@(& $policy) -join ',') -ne 'accept,retry,investigate,retry budget exhausted') { throw 'Unexpected status policy output' }
+          $windows = Join-Path $env:RUNNER_TEMP 'range-windows.exe'
+          blyxc-direct build (Join-Path $installed 'examples/range-windows.blyx') -o $windows
+          if ($LASTEXITCODE -ne 0) { throw 'Could not compile the range example' }
+          if ((@(& $windows) -join ',') -ne '0,4,8,12,9223372036854775807') { throw 'Unexpected range output' }
           scoop install blyx/blyx blyx/blyxtorch blyx/linearfit blyx/albatross blyx/kinglet blyx/chaffinch blyx/residualwatch blyx/modelgate
           if ($LASTEXITCODE -ne 0) { throw 'Could not install the Blyx manifests' }
           $compiler = Get-Content (Join-Path $bucket 'bucket/blyx.json') -Raw | ConvertFrom-Json
