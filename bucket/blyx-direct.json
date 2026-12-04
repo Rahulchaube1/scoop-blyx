@@ -5,7 +5,7 @@
     "license": "MIT|Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Rahulchaube1/blyx-direct/releases/download/v0.5.0/blyxc-direct-windows-x86_64.zip",
+            "url": "https://github.com/Blyx-lang-space/blyx-direct/releases/download/v0.5.0/blyxc-direct-windows-x86_64.zip",
             "hash": "345cddcbf43e9e6184e639fb72fbfd4250099da36b349ba6abc2c19c776672f0"
         }
     },
