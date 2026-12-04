@@ -1,12 +1,12 @@
 {
-    "version": "0.2.0",
+    "version": "0.3.0",
     "description": "Monitor changes in model prediction errors.",
     "homepage": "https://github.com/Rahulchaube1/blyx-residualwatch",
     "license": "MIT OR Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Rahulchaube1/blyx-residualwatch/releases/download/v0.2.0/residualwatch-windows-x64.zip",
-            "hash": "88a5add27b123f61d1f775606bdec9983b2ed51ca25dc4ab37efd67fb65cfc4e"
+            "url": "https://github.com/Blyx-lang-space/blyx-residualwatch/releases/download/v0.3.0/residualwatch-windows-x64.zip",
+            "hash": "1a1649086128a338768c37300dcd9925753d8349ad6a818e46e528a6fa9a7519"
         }
     },
     "bin": "residualwatch.exe"
