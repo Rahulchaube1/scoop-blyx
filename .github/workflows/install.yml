@@ -64,6 +64,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Could not install the Blyx manifests' }
           $compiler = Get-Content (Join-Path $bucket 'bucket/blyx.json') -Raw | ConvertFrom-Json
           if ((blyxc --version) -ne "blyxc $($compiler.version)") { throw 'Incorrect compiler version' }
+          $timer = Join-Path $env:RUNNER_TEMP 'deadline.blyx'
+          Set-Content -LiteralPath $timer -Encoding utf8NoBOM -Value 'use std::rt; fn main() { let due = clock_ns() + 1000000; deadline_wait(due); println!(clock_ns() >= due); }'
+          if ((blyxc run $timer) -cne 'true' -or $LASTEXITCODE -ne 0) { throw 'Installed Blyx missed its timer check' }
           if ((albatross state 2199023255552 512 0 3 2 2 12) -ne '68719476736') { throw 'Training memory calculation failed' }
           if ((kinglet range 2199023255552 2 1073741824 1099511627774 5 1 | ConvertFrom-Json).length -ne 6) { throw 'Checkpoint slice failed' }
           $samples = Join-Path (scoop prefix chaffinch) 'fixtures'

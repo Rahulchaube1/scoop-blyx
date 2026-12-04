@@ -33,7 +33,7 @@ blyxc --version
 
 | Command | Input and use |
 | --- | --- |
-| `blyxc` | Run Blyx source or compile a native application with Rust and a host linker. |
+| `blyxc` | Run Blyx source on the bytecode VM, or build a Windows application with the Rust backend and a host linker. |
 | `blyxtorch` | Train a dense binary classifier or emit a custom Blyx network. [Training tutorial](https://doc.blyx-lang.space/guide/blyxtorch) |
 | `linearfit` | Fit a one-feature regression from a CSV headed `x,y`. |
 | `residualwatch` | Detect sustained errors in a chronological CSV headed `actual,predicted`. |
@@ -66,7 +66,7 @@ Use the public release URL and match its digest against the release’s SHA256SU
 
 ## Install the framework and library sources
 
-The collection includes 215 frameworks and 209 libraries. Each project's vendor directory contains its original Blyx source and dependencies. Each framework includes an installation check and a batch example. With the Blyx 0.2.3 numerical toolchain, Rust and a host linker installed, try Moments from PowerShell.
+The collection includes 215 frameworks and 209 libraries. Each project's vendor directory contains its original Blyx source and dependencies. Each framework includes an installation check and a batch example. With the hosted Blyx CLI, Rust and a host linker installed, try Moments from PowerShell.
 
 ```powershell
 scoop install blyx/blyx-packages
