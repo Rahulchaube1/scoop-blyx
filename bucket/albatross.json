@@ -1,12 +1,12 @@
 {
     "homepage": "https://github.com/Rahulchaube1/blyx-albatross",
     "license": "MIT OR Apache-2.0",
-    "version": "0.4.0",
+    "version": "0.4.1",
     "description": "Plan build capacity and sharded model training memory.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Blyx-lang-space/blyx-albatross/releases/download/v0.4.0/albatross-windows-x64.zip",
-            "hash": "62f8c18c2b79e1edb60c85f0d4621abea301c929ba3504a3a141b05662a8860a"
+            "url": "https://github.com/Blyx-lang-space/blyx-albatross/releases/download/v0.4.1/albatross-windows-x64.zip",
+            "hash": "1c0162f45c952046f1bfd2170420a1009d7c75d0b1f80095df14f88dd2480f48"
         }
     },
     "bin": "albatross.exe"
