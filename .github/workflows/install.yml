@@ -67,6 +67,13 @@ jobs:
           $timer = Join-Path $env:RUNNER_TEMP 'deadline.blyx'
           Set-Content -LiteralPath $timer -Encoding utf8NoBOM -Value 'use std::rt; fn main() { let due = clock_ns() + 1000000; deadline_wait(due); println!(clock_ns() >= due); }'
           if ((blyxc run $timer) -cne 'true' -or $LASTEXITCODE -ne 0) { throw 'Installed Blyx missed its timer check' }
+          if ((blyxc-selfhost --version) -cne 'blyxc direct 0.6.0') { throw 'The bundled self-hosted compiler is missing' }
+          if (!(Test-Path -LiteralPath (Join-Path (scoop prefix blyx) 'share/blyx/compiler.blyx'))) { throw 'Missing self-hosted compiler source' }
+          $example = Join-Path $env:RUNNER_TEMP 'bundled-compiler.blyx'
+          $built = Join-Path $env:RUNNER_TEMP 'bundled-compiler.exe'
+          Set-Content -LiteralPath $example -Encoding utf8NoBOM -Value 'fn main() { println!(cosine_similarity([5e-324],[-1e300])); }'
+          blyxc build --backend selfhost $example -o $built
+          if ($LASTEXITCODE -ne 0 -or (& $built) -cne '-1') { throw 'Installed self-hosted backend failed the vector example' }
           if ((albatross state 2199023255552 512 0 3 2 2 12) -ne '68719476736') { throw 'Training memory calculation failed' }
           if ((kinglet range 2199023255552 2 1073741824 1099511627774 5 1 | ConvertFrom-Json).length -ne 6) { throw 'Checkpoint slice failed' }
           $samples = Join-Path (scoop prefix chaffinch) 'fixtures'
