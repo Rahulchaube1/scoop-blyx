@@ -33,8 +33,10 @@ blyxc --version
 
 | Command | Input and use |
 | --- | --- |
+| `blyx` | Create a project with `blyx new example` and run `blyx run` inside it. |
+| `blyxup` | Use `blyxup install stable` to install the hosted compiler and Nest in an independently managed directory. |
 | `blyxc` | Run source with `blyxc run main.blyx` or build a Windows executable using `blyxc build --backend selfhost main.blyx -o example.exe`. The main package bundles the compiler written in Blyx. The wider hosted backend requires Rust and a host linker. |
-| `blyxc-selfhost` | Invoke the native compiler bundled with Blyx 0.5.0 directly. Its Blyx source is in `share/blyx/compiler.blyx` under `scoop prefix blyx`. |
+| `blyxc-selfhost` | Invoke the native compiler bundled with Blyx 0.6.0 directly. Its Blyx source is in `share/blyx/compiler.blyx` under `scoop prefix blyx`. |
 | `blyxtorch` | Train a dense binary classifier or emit a custom Blyx network. [Training tutorial](https://doc.blyx-lang.space/guide/blyxtorch) |
 | `linearfit` | Fit a one-feature regression from a CSV headed `x,y`. |
 | `residualwatch` | Detect sustained errors in a chronological CSV headed `actual,predicted`. |

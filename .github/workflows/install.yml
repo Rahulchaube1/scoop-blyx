@@ -64,6 +64,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Could not install the Blyx manifests' }
           $compiler = Get-Content (Join-Path $bucket 'bucket/blyx.json') -Raw | ConvertFrom-Json
           if ((blyxc --version) -ne "blyxc $($compiler.version)") { throw 'Incorrect compiler version' }
+          if ((blyx --version) -ne "blyx $($compiler.version)") { throw 'Project CLI alias missing' }
+          if ((blyxup --version) -notlike 'blyxup *') { throw 'Toolchain manager missing' }
           $timer = Join-Path $env:RUNNER_TEMP 'deadline.blyx'
           Set-Content -LiteralPath $timer -Encoding utf8NoBOM -Value 'use std::rt; fn main() { let due = clock_ns() + 1000000; deadline_wait(due); println!(clock_ns() >= due); }'
           if ((blyxc run $timer) -cne 'true' -or $LASTEXITCODE -ne 0) { throw 'Installed Blyx missed its timer check' }

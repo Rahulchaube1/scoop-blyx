@@ -1,16 +1,18 @@
 {
-    "version": "0.5.0",
+    "version": "0.6.0",
     "description": "Compile and run Blyx programs.",
     "homepage": "https://www.blyx-lang.space/",
     "license": "MIT OR Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Rahulchaube1/blyxxxx/releases/download/v0.5.0/blyx-v0.5.0-x86_64-pc-windows-msvc.zip",
-            "hash": "bd7237c0c2a2d8a5e647ac4ef0ae7e0bba0367ae383a54f63013d0333dcd5d3b"
+            "url": "https://github.com/Rahulchaube1/blyxxxx/releases/download/v0.6.0/blyx-v0.6.0-x86_64-pc-windows-msvc.zip",
+            "hash": "7efead41d2b59b7cf8527acce4dba4f6c5bb368e6d0f1cec1dcaecbd89b75c56"
         }
     },
     "bin": [
+        "blyx.exe",
         "blyxc.exe",
+        "blyxup.exe",
         "blyxc-selfhost.exe"
     ]
 }
